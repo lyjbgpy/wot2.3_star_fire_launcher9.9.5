@@ -1,0 +1,53 @@
+Wot 2.3 星火启动器 9.0 版 源码说明
+====================================
+
+目录结构
+--------
+  launcher\
+    src\            全部 .cs 源码（47 个文件）
+    lang\           语言文件
+    build.bat       编译脚本（调用系统自带 csc.exe）
+    OH2Launcher.exe 编译产物（可直接运行）
+  fixmod\           配套的修复 mod 源码/脚本
+  README.txt        开发说明
+  说明.txt          功能说明
+
+编译方法
+--------
+Windows 自带 .NET Framework 4.x 的 csc.exe，无需装 Visual Studio：
+
+  cd launcher
+  build.bat
+
+或手动：
+
+  %WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:winexe ^
+    /out:OH2Launcher.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll ^
+    /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll ^
+    src\*.cs
+
+运行环境
+--------
+· Windows 7 及以上
+· .NET Framework 4.8
+· 游戏：World of Tanks 2.3.1.2 离线版（OffHangar2 11.4 底座）
+
+主要模块
+--------
+  MainForm.cs            主窗体、导航、页面容器
+  MainForm.Pages.cs      主页面卡片、布局
+  MainForm.VoicePage.cs  语音配置页（双栏、语音制作、映射管理）
+  MainForm.VoicePreview.cs bnk 解析、wem 试听
+  MainForm.Crash.cs      崩溃报告（7.5 起退出不再弹窗）
+  MainForm.ModRepo*.cs   mod 仓库与说明
+  Deployer.cs            部署 payload 到游戏目录
+  Lang.cs                中英文字符串
+
+版本
+----
+7.5（2026-11-04）
+
+注意
+----
+· 源码里不含游戏本体、也不含第三方 mod 的二进制
+· 发布包里 payload\ 下的 wotmod 是各作者的成品，版权归原作者
